@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Anh Duy Project Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Nguyen Vo Anh Duy: AI agents, business systems and automation projects built in 2026, with live systems, demos and the evidence behind each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column. Running systems shown as screenshot panels; the full list as ledger rows (meta left, work right) with an evidence strip. */
+:root {
+  --bg: #f7f9f8;
+  --surface: #ffffff;
+  --ink: #15211c;
+  --muted: #5a6a62;
+  --line: #dfe6e2;
+  --accent: #1d6b58;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0eb;
+  --public: #1d6b58;
+  --private: #7a5a12;
+  --private-soft: #fbf3df;
+  --company: #3e5a86;
+  --company-soft: #e8eef8;
+  --live: #16a34a;
+  --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+/* Light-only by request: the page always renders in its bright palette. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 960px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Nav */
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; flex-wrap: wrap; }
+nav.top .brand { font-family: var(--font-display); font-weight: 800; color: var(--ink); text-decoration: none; }
+nav.top ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; font-size: 14px; }
+nav.top ul a { color: var(--muted); text-decoration: none; }
+nav.top ul a:hover { color: var(--ink); }
+
+/* Hero */
+header.hero { padding-block: 48px 28px; display: grid; gap: 18px; }
+h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.role { font-size: 17px; color: var(--accent); font-weight: 600; margin-top: 6px; }
+.intro { max-width: 64ch; margin: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--font-body); text-decoration: none; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.sm { font-size: 13px; padding: 6px 12px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.facts div { background: var(--surface); padding: 14px 16px; }
+.facts b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12.5px; color: var(--muted); }
+
+/* Section heads */
+.section { margin-top: 56px; }
+.section-head { display: grid; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.section-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+.section-head p { margin: 0; color: var(--muted); max-width: 70ch; font-size: 14.5px; }
+
+/* Badges */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.b-public { color: var(--public); background: var(--accent-soft); }
+.b-private { color: var(--private); background: var(--private-soft); }
+.b-company { color: var(--company); background: var(--company-soft); }
+.b-live { color: var(--live); background: var(--accent-soft); }
+.b-live::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+
+/* Running systems */
+.systems { display: grid; gap: 28px; margin-top: 24px; }
+.system { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.system:nth-child(even) .shot { order: 2; }
+.shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: 0 8px 24px -16px rgb(20 40 30 / .35); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.shot .bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shot .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
+.system .text { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.system h3 { font-size: 20px; font-weight: 700; }
+.system p { margin: 0; }
+.system .note { font-size: 13px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Legend */
+.legend { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.legend > span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.filters button { font: 500 13px var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.filters button:hover { color: var(--ink); border-color: var(--muted); }
+.filters button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+
+section.group { margin-top: 24px; }
+section.group > h3 { font-size: 12.5px; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+
+/* Project rows */
+article.project { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 32px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.meta { display: grid; gap: 8px; align-content: start; justify-items: start; font-size: 13px; color: var(--muted); }
+.meta .year { font-family: var(--font-mono); color: var(--ink); }
+.body { min-width: 0; display: grid; gap: 10px; }
+.body h4 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.body p { margin: 0; max-width: 68ch; }
+.body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 68ch; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 7px; background: var(--surface); }
+.evidence { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: grid; gap: 4px; font-size: 13.5px; }
+.evidence .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.evidence ul { padding-left: 16px; gap: 2px; }
+.evidence code { font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+
+details.figure { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+details.figure summary { cursor: pointer; padding: 10px 14px; font-size: 13.5px; font-weight: 500; color: var(--accent); }
+details.figure .scroll { max-height: 520px; overflow: auto; border-top: 1px solid var(--line); }
+details.figure img { display: block; width: 100%; height: auto; }
+details.figure figcaption { padding: 8px 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* Experience */
+.timeline { list-style: none; margin: 20px 0 0; padding: 0; display: grid; }
+.timeline li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 6px 32px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.timeline .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.timeline h3 { font-size: 17px; font-weight: 700; }
+.timeline .sub { color: var(--accent); font-weight: 500; font-size: 14px; }
+.timeline p { margin: 4px 0 0; max-width: 68ch; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin-top: 20px; }
+.skills h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+
+/* Contact */
+.contact-card { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.contact-card > div { background: var(--surface); padding: 16px; display: grid; gap: 4px; min-width: 0; }
+.contact-card .label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.contact-card a, .contact-card span.v { font-weight: 600; overflow-wrap: anywhere; }
+.copy { justify-self: start; font: 500 12px var(--font-body); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+
+footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+
+@media (max-width: 760px) {
+  .system { grid-template-columns: minmax(0, 1fr); }
+  .system:nth-child(even) .shot { order: 0; }
+  article.project, .timeline li { grid-template-columns: minmax(0, 1fr); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills, .contact-card { grid-template-columns: minmax(0, 1fr); }
+  header.hero { padding-block: 32px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Anh Duy</a>
+    <ul>
+      <li><a href="#live">Live systems</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Project portfolio · 2026</div>
+      <h1>Nguyen Vo Anh Duy</h1>
+      <div class="role">Forward Deployed Engineer · AI Operations</div>
+    </div>
+    <p class="intro">I turn business requests into working tools: AI agents on Zalo and Messenger, pricing and quotation systems, data pipelines and internal apps for sales, manufacturing and agriculture teams. Below are systems you can open right now, then every project on my CV with the evidence behind it.</p>
+    <div class="cta">
+      <a class="btn primary" href="#live">Open the live systems</a>
+      <a class="btn" href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="facts" aria-label="Summary">
+      <div><b>15</b><span>projects with evidence</span></div>
+      <div><b>4</b><span>live systems you can open</span></div>
+      <div><b>200+</b><span>commits authored by me</span></div>
+      <div><b>Jul–Nov</b><span>2026 at Ecolar, full-time</span></div>
+    </div>
+  </header>
+
+  <!-- LIVE SYSTEMS -->
+  <section class="section" id="live">
+    <div class="section-head">
+      <div class="eyebrow">Running now</div>
+      <h2>Systems you can open</h2>
+      <p>These are deployed and running. Screenshots were taken on 27 Nov 2026.</p>
+    </div>
+
+    <div class="systems">
+      <div class="system">
+        <a class="shot" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener" aria-label="Open PomeloTrace live site">
+          <div class="bar"><i></i><i></i><i></i>digitalagriculture.ecolar.vn</div>
+          <img src="assets/shots/pomelotrace.webp" alt="Home page of the Ecolar digital agriculture portal: a pomelo orchard with the heading Digital Agriculture and Growing-Area Traceability." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Live</span><span class="badge b-private">Private repo</span></div>
+          <h3>PomeloTrace: Digital Agriculture Portal</h3>
+          <p>Ecolar's portal for export pomelo growers: farm registration, VietGAP crop journal, growing-area codes, price board, QR traceability and an AI assistant. I wrote 106 of the 135 commits.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Open live site ↗</a>
+            <a class="btn sm" href="#pomelotrace">Project details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener" aria-label="Open BBAS quotation chat">
+          <div class="bar"><i></i><i></i><i></i>14.225.192.24:8686/chat</div>
+          <img src="assets/shots/bbas-quote.webp" alt="BBAS quotation chat asking the user for a name and PIN before starting a quote." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Live</span><span class="badge b-company">Client system</span></div>
+          <h3>BBAS Quotation Chat</h3>
+          <p>The quotation tool the accounting team at Bao Bi Anh Sang has used daily since 17 Nov 2026. Staff type a bag specification and get a price, with past prices for the same customer.</p>
+          <p class="note">Sign-in needs a staff PIN because the system holds the client's real prices. I can show it with a demo account during an interview.</p>
+          <div class="row">
+            <a class="btn primary sm" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener">Open sign-in page ↗</a>
+            <a class="btn sm" href="#bbas-quotation">Project details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://bot.ecolar.vn" target="_blank" rel="noopener" aria-label="Open Zalo Viewer">
+          <div class="bar"><i></i><i></i><i></i>bot.ecolar.vn</div>
+          <img src="assets/shots/zalo-viewer.webp" alt="Staff guide for adding Zalo Viewer to an iPhone home screen: open Safari, go to bot.ecolar.vn and sign in with a PIN." loading="lazy" width="1080" height="675">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Live</span><span class="badge b-company">Company code</span></div>
+          <h3>Zalo Viewer: One Inbox for All Zalo Bots</h3>
+          <p>Ecolar staff read and answer the conversations of every company Zalo bot (soil, pomelo, chicken and more) from one page, on a computer or as an app on their phone.</p>
+          <p class="note">Sign-in needs a staff PIN because the page shows real customer chats. I can show it with a demo account during an interview.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Open sign-in page ↗</a>
+            <a class="btn sm" href="#zalo-viewer">Project details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener" aria-label="Open Balii SleepWear live store">
+          <div class="bar"><i></i><i></i><i></i>balii.ntthuha.id.vn</div>
+          <img src="assets/shots/balii.webp" alt="Home page of the Balii SleepWear online store with the heading Sweet Sleep in Soft Silk and buttons to browse products." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Live</span><span class="badge b-public">Public repo</span></div>
+          <h3>Balii SleepWear Store</h3>
+          <p>My graduation thesis, a team of two: a working online store for sleepwear with catalog, cart, checkout, accounts and an admin side. I wrote 69 of the 98 commits.</p>
+          <p class="note">A demo for academic purposes, not a real shop. The site says so when it opens.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener">Open live site ↗</a>
+            <a class="btn sm" href="https://github.com/nguyenvoanhduy/Balii-ecommerce-platform" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALL PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <div class="eyebrow">All projects</div>
+      <h2>What I built, and how you can check it</h2>
+      <p>Most of this work was done for Ecolar and its clients, so the code is private. Each project lists what I can show: commit counts from the repository history, test files and documents handed over. I can walk through any private repository during an interview.</p>
+    </div>
+    <div class="legend">
+      <span><span class="badge b-public">Public</span> code or demo anyone can open</span>
+      <span><span class="badge b-private">Private repo</span> on my GitHub, access on request</span>
+      <span><span class="badge b-company">Company code</span> owned by Ecolar or its client</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" id="f-all" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" id="f-bots" data-filter="bots" aria-pressed="false">Chatbots</button>
+      <button type="button" id="f-ai" data-filter="ai" aria-pressed="false">AI agents and data</button>
+      <button type="button" id="f-biz" data-filter="biz" aria-pressed="false">Business systems</button>
+      <button type="button" id="f-eng" data-filter="eng" aria-pressed="false">Applied engineering</button>
+    </div>
+
+    <section class="group" data-group="bots">
+      <h3>Chatbots on Zalo and Messenger</h3>
+
+      <article class="project" id="msvt-agent">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · agriculture export</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Pomelo Export Bot: Growing-Area Registration Agent</h4>
+          <p>A chat assistant that helps pomelo and durian farmers prepare a growing-area code (MSVT) application for export. It collects farm details over web chat or Zalo, checks pesticide use against Vietnamese and export-market rules, and generates draft DOCX dossiers for a person to review.</p>
+          <ul>
+            <li>One FastAPI server receives messages from web chat, Zalo personal, Zalo Bot, Zalo OA and a CLI, and passes them to a single agent loop.</li>
+            <li>The agent calls about 20 tools. Business rules (banned substances, pre-harvest intervals, required dossier fields) live in code, not in the prompt.</li>
+            <li>Consent is asked first; required fields are checked and the user confirms before any document is generated. Every change is kept in history.</li>
+            <li>Adapters for several LLM providers (Claude, Gemini, DeepSeek, OpenAI-compatible), chosen by config.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>LLM tool calling</span><span>SQLite</span><span>Zalo</span><span>Docker</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>13 test modules with mocked LLM clients: agent loop, rules, dossier, tools, Zalo endpoints</li>
+              <li>Dockerfile, docker-compose and Linux/VPS deploy scripts</li>
+              <li>Flow document written for the business team to check the bot's logic (below, in Vietnamese)</li>
+            </ul>
+          </div>
+          <details class="figure">
+            <summary>View the flow document for this agent</summary>
+            <figure style="margin:0">
+              <div class="scroll"><img src="assets/msvt-agent-flow.png" alt="Flow diagram of the export pomelo bot: channels feeding one server and agent, the session flow from consent to task selection, the pesticide check, the harvest readiness check and dossier generation." loading="lazy"></div>
+              <figcaption>Written by me so agronomists could confirm each rule the bot applies. Five figures: architecture, session flow, pesticide check, harvest check, dossier generation.</figcaption>
+            </figure>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="chicken-bots">
+        <div class="meta">
+          <span class="year">Jul–Sep 2026</span>
+          <span>Ecolar · poultry sales</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Egyptian Chicken Sales Bots (Zalo and Facebook)</h4>
+          <p>Bots that advise customers and quote prices for Ecolar's Egyptian laying chickens on Zalo and on a Facebook page, and pass interested customers to the sales team.</p>
+          <ul>
+            <li>Facebook Messenger bot in four layers: a gateway that checks Meta's HMAC signature and queues messages, an agent that holds the conversation, an MCP service that owns prices and customer data, and knowledge added to each turn as needed.</li>
+            <li>Prices come from the farm's own sheet: 1,872 price cells (39 provinces × 6 age ranges × 8 quantity tiers). The bot quotes from that table, never from memory.</li>
+            <li>Zalo customer bot with retrieval on Qdrant, lead scoring (hot, warm, cold) and hand-off to a salesperson. Questions it cannot answer go to a Google Sheet where the manager writes the right answer for the bot to learn.</li>
+            <li>Zalo group bot for the sales team: a message like "85 ngày Đà Nẵng 9 con" returns a price with crates, shipping and VAT, read from Google Sheets every 5 minutes.</li>
+          </ul>
+          <div class="stack"><span>TypeScript</span><span>Node.js</span><span>Hermes Agent</span><span>MCP</span><span>Messenger API</span><span>zca-js</span><span>Qdrant</span><span>Gemini</span><span>Google Sheets</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Facebook bot: 5,035 lines of product code and 334 passing automated tests, measured on the server on 5 Sep 2026</li>
+              <li>Security and reliability audit I wrote before a second client was added; it found and reproduced a bug that could send one client's message through another's page</li>
+              <li>Sales script, FAQ and training data in Excel; monthly API cost report</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="soil-bot">
+        <div class="meta">
+          <span class="year">Oct–Nov 2026</span>
+          <span>Ecolar · farmers</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Soil Improvement Advisor Bot</h4>
+          <p>A Zalo bot that acts as a soil specialist in Ecolar's organic farming group. It asks about the crop, the province and the symptoms before giving any advice on liming or soil treatment.</p>
+          <ul>
+            <li>Group admins turn the bot off or on for a group by sending "tắt 1" or "bật 1" in a private message.</li>
+            <li>Real conversations are exported and reviewed. Where users corrected the bot, those corrections become training material through a learning plugin.</li>
+            <li>Answer style follows a written guide based on how the company's agronomist talks to farmers.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Hermes Agent</span><span>Zalo</span><span>Google Sheets</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>On/off guide for group admins; exported log of real conversations used for training</li>
+              <li>Learning plugin with its own tests and a live verification script</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="contract-bot">
+        <div class="meta">
+          <span class="year">Jul–Aug 2026</span>
+          <span>Client: packaging manufacturer</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Zalo Document Bot: Contracts, Orders and Payment Forms</h4>
+          <p>Staff type a request such as "@Agent write a contract for company X, 1,000 PP woven bags at 3,500 VND" in a Zalo group and get a filled Word or PDF file back.</p>
+          <ul>
+            <li>One Gemini call routes each request: fill any template in the library (contract, invoice, production order), build a revenue report, or summarise the chat.</li>
+            <li>Saves each customer's address, tax code and representative, so the next contract only needs the company's short name.</li>
+            <li>A separate accounting bot reads a contract, order confirmation or invoice and drafts advance and payment requests. VAT, advance percentage and amounts in words match the accountant's figures to the last dong.</li>
+            <li>An "@Base" command turns an approved order confirmation into a job on Base Workflow, with the original PDF attached.</li>
+          </ul>
+          <div class="stack"><span>n8n</span><span>Node.js</span><span>Express</span><span>Gemini</span><span>zca-js</span><span>Word templates</span><span>LibreOffice</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>End-to-end tests for every action: summary, revenue, quote, contract with saved customer, production order</li>
+              <li>Runbook for the accounting bot and setup guide for the document bot</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="zalo-viewer">
+        <div class="meta">
+          <span class="year">Nov 2026</span>
+          <span>Ecolar · operations</span>
+          <span class="badge b-live">Live</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Zalo Viewer: One Inbox for All Zalo Bots</h4>
+          <p>A web page that shows the conversations of all the company's Zalo bots (soil, pomelo, chicken and more) in a Zalo-like layout, so staff can see what each bot said and reply themselves when needed.</p>
+          <ul>
+            <li>Three PIN roles: full access to every bot, group and private chat with replies; read-only access to the soil and pomelo groups; and the same group access with replies allowed.</li>
+            <li>Highlights messages no one has answered, adds labels to conversations, and turns each bot on or off per group.</li>
+            <li>Installs on an iPhone home screen like an app, with a one-page guide for staff.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>JavaScript</span><span>PWA</span><span>Caddy</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Running at <code>bot.ecolar.vn</code>, behind a staff PIN</li>
+              <li>Test scripts for labels, quotes, unanswered messages and the extra bot account; staff guide for iPhone</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Open sign-in page ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="ai">
+      <h3>AI agents and data</h3>
+
+      <article class="project" id="social-listening">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · marketing</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Social Listening and Market Intelligence</h4>
+          <p>A research pipeline for four pomelo-based products. It collects mentions and market data, uses an LLM to classify them, and produces weekly insights, a content calendar and a monthly market report the marketing team can read on a phone.</p>
+          <ul>
+            <li>Collectors for Google News, YouTube, competitor websites and UN Comtrade trade data by HS code; optional Apify sources for Facebook groups and Shopee shelf scans.</li>
+            <li>LLM classification with an evidence check and a red-team pass. A person approves each content idea in Excel before it reaches the calendar.</li>
+            <li>Scheduled jobs send results to Zalo, fall back to email, and always write a notification log.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>HTTP APIs</span><span>SQLite</span><span>pandas</span><span>LLMs</span><span>Zalo</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>CLI with commands <code>sl collect</code>, <code>sl enrich</code>, <code>sl weekly</code>, <code>sl calendar</code>, <code>sl report</code></li>
+              <li>Smoke test that runs the whole pipeline with a mocked LLM, at no API cost</li>
+              <li>Setup guide and research plan documents for each product</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="pomelotrace">
+        <div class="meta">
+          <span class="year">Sep–Nov 2026</span>
+          <span>Ecolar · agriculture</span>
+          <span class="badge b-live">Live</span>
+          <span class="badge b-private">Private repo</span>
+        </div>
+        <div class="body">
+          <h4>PomeloTrace: AI Crop Journal and Compliance</h4>
+          <p>A crop journal for export pomelo and durian farms. Farmers send short messages; the AI turns them into draft journal entries that a person confirms. Compliance checks, reminders and readiness reports run on fixed rules, separate from the AI.</p>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>MinIO</span><span>n8n</span><span>Docker Compose</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Running at <code>digitalagriculture.ecolar.vn</code></li>
+              <li>Repository <code>github.com/nguyenvoanhduy/Digital_Agriculture</code>: 106 of 135 commits authored by me</li>
+              <li>112 test files tracked in the repository; VPS deployment guide</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Open live site ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="biz">
+      <h3>Business systems and automation</h3>
+
+      <article class="project" id="bbas-quotation">
+        <div class="meta">
+          <span class="year">Oct–Nov 2026</span>
+          <span>Client: Bao Bi Anh Sang (BBAS)</span>
+          <span class="badge b-live">Live</span>
+          <span class="badge b-company">Client system</span>
+        </div>
+        <div class="body">
+          <h4>BBAS Quotation Assistant and Legacy Data Pipeline</h4>
+          <p>A quotation tool for a packaging manufacturer. Sales and accounting staff describe a product in chat and get a price built from material, labor and margin rules, with past prices for the same customer.</p>
+          <ul>
+            <li>Material mix ratios, labor and margin are editable settings, not hard-coded numbers. Separate pages for chat, past customers, unit prices and admin, each behind a PIN with lock-out after repeated wrong entries.</li>
+            <li>A Playwright scraper exported tasks and attachments from the old Base Workflow system. Excel and PDF quotes were parsed, with OCR for scans, and merged into one SQLite and Excel history.</li>
+            <li>Pricing exceptions and the handover steps are written down for the client.</li>
+          </ul>
+          <div class="stack"><span>Node.js</span><span>Python</span><span>Playwright</span><span>SQLite</span><span>Excel/PDF</span><span>OCR</span><span>Zalo</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>In daily use by the client's accounting team since 17 Nov 2026</li>
+              <li>Handover package delivered on 16 Nov 2026, with a handover guide</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener">Open sign-in page ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" id="ecolar-platform">
+        <div class="meta">
+          <span class="year">Oct 2026</span>
+          <span>Ecolar · team project</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>EcoLar Trading Platform</h4>
+          <p>A trading platform for farm produce: intake, lots, quality control, orders, field jobs and accounting. I worked on backend modules, mobile foundations and the release scripts.</p>
+          <ul>
+            <li>API contracts and backend modules with server-side authorization, transactional RPCs, idempotency and audit trails.</li>
+            <li>Phone OTP and session handling in the Expo app; role-based screens with written acceptance criteria.</li>
+            <li>VPS release, health-check and rollback scripts.</li>
+          </ul>
+          <div class="stack"><span>NestJS</span><span>Supabase</span><span>PostgreSQL</span><span>Expo</span><span>React Native</span><span>TypeScript</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Organization repositories <code>ECOLAR-GREEN-LIFESTYLE/ecolar-spx-be</code>, <code>-mobile</code>, <code>-fe</code></li>
+              <li>My commits: 28 of 93 in the backend, 5 of 12 in mobile, 2 of 4 in web</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="lead-assignment">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · sales</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Sales Lead Assignment Automation</h4>
+          <p>New leads in a Google Sheet are assigned to salespeople in turn and announced on Zalo, so no lead waits for someone to pick it up.</p>
+          <ul>
+            <li>Phone number validation, duplicate checks and timestamps.</li>
+            <li>Salespeople can mark themselves unavailable; managers can resend a notification by hand.</li>
+          </ul>
+          <div class="stack"><span>Google Apps Script</span><span>Google Sheets</span><span>Zalo Bot API</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul><li>Apps Script source and a setup guide for the sales team</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="shared-inbox">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · customer service</span>
+          <span class="badge b-private">Private repo</span>
+        </div>
+        <div class="body">
+          <h4>Shared Inbox and Customer Conversation Automation</h4>
+          <p>One inbox for Facebook page and Messenger conversations, with replies, lead assignment and live updates for the sales team.</p>
+          <ul>
+            <li>Prototype connectors for personal Facebook accounts, and comment-to-Messenger flows that carry customer context.</li>
+            <li>Fallback handling when an automated reply fails, plus service documentation.</li>
+          </ul>
+          <div class="stack"><span>Node.js</span><span>TypeScript</span><span>Meta APIs</span><span>Playwright</span><span>RAG</span><span>n8n</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul><li>Repository <code>github.com/nguyenvoanhduy/ecolar-fb-chatwoot</code> (Facebook to Chatwoot bridge)</li></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="eng">
+      <h3>Applied engineering</h3>
+
+      <article class="project" id="camera-ai">
+        <div class="meta">
+          <span class="year">Oct 2026</span>
+          <span>Ecolar · poultry farm</span>
+          <span class="badge b-private">Private repo</span>
+        </div>
+        <div class="body">
+          <h4>CameraAI Poultry Counting</h4>
+          <p>Counts chickens as they pass a line in front of an IP camera, so the farm can check delivery numbers without counting by hand.</p>
+          <ul>
+            <li>RTSP camera input, object detection and tracking with ONNX Runtime, counting by crossing direction.</li>
+            <li>Session history and CSV/Excel export; shared test fixtures for the counting logic.</li>
+            <li>Windows desktop app with installer and portable build, plus a Flutter mobile client.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>PySide6</span><span>ONNX Runtime</span><span>RTSP</span><span>Flutter</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Repository <code>github.com/nguyenvoanhduy/chicken-counter</code>: 14 commits, all mine</li>
+              <li>Built Android APK and Windows installer; GitHub Actions and Codemagic CI config</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="publishing">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · marketing and training</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Content Publishing and E-learning Automation</h4>
+          <p>Tools that let a small team post to many social accounts and produce training videos without manual editing.</p>
+          <ul>
+            <li>Multi-account poster for YouTube, Facebook and TikTok: one browser profile per account, scheduling, retries and a screenshot on every error.</li>
+            <li>Lesson videos generated from JSON scripts, with narration, subtitles and rendering scripts sized for a small VPS.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Node.js</span><span>Playwright</span><span>FFmpeg</span><span>TTS</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul><li>Poster app, content pipeline and video builder, each with a user guide; rendered lesson videos</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="balii">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Graduation thesis · team of 2</span>
+          <span class="badge b-live">Live</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="body">
+          <h4>Balii SleepWear E-commerce Platform</h4>
+          <p>An online store for sleepwear with customer and admin sides: catalog, cart, checkout and accounts.</p>
+          <ul>
+            <li>APIs and data models, test cases, order and payment documentation, Docker Compose setup.</li>
+          </ul>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>NestJS</span><span>PostgreSQL</span><span>Redis</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul><li>Running at <code>balii.ntthuha.id.vn</code></li><li>69 of 98 commits on GitHub authored by me</li></ul>
+          </div>
+          <div class="row">
+            <a class="btn sm" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener">Open live site ↗</a>
+            <a class="btn sm" href="https://github.com/nguyenvoanhduy/Balii-ecommerce-platform" target="_blank" rel="noopener">Source code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="minigame">
+        <div class="meta">
+          <span class="year">Nov 2026</span>
+          <span>Ecolar</span>
+          <span class="badge b-public">Public</span>
+        </div>
+        <div class="body">
+          <h4>Ecolar Memory Match Game</h4>
+          <p>A small card-matching game made for Ecolar.</p>
+          <div class="row"><a class="btn sm" href="https://github.com/nguyenvoanhduy/ecolar-minigame" target="_blank" rel="noopener">Source code ↗</a></div>
+        </div>
+      </article>
+    </section>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section-head">
+      <div class="eyebrow">Work and study</div>
+      <h2>Experience</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="when">Jul 2026 – Nov 2026</span>
+        <div>
+          <h3>Ecolar</h3>
+          <div class="sub">Full-time · AI automation and web systems · <a href="https://ecolar.vn" target="_blank" rel="noopener">ecolar.vn ↗</a></div>
+          <p>Turned sales and operations requests into chatbots, pricing tools, document workflows, data pipelines and internal apps, for Ecolar and its client BBAS. Connected Messenger and Zalo to LLM agents with validation, queued delivery, fallbacks and hand-off to a person. Wrote test cases, reviewed AI answers, tracked latency and API cost, and wrote setup and handover guides.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">Mar 2026 – Jun 2026</span>
+        <div>
+          <h3>FPT IS, Banking Department</h3>
+          <div class="sub">Software Developer Intern</div>
+          <p>Java and Spring Boot, REST API design and Kafka concepts; reviewed technical requirements, service integration and enterprise development processes.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2022 – 2026</span>
+        <div>
+          <h3>Sai Gon Technology University</h3>
+          <div class="sub">Information Technology · GPA 8.41/10</div>
+          <p>Good Study, Good Training scholarship (2023–2025); Student of 5 Merits at university level (2025).</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-head">
+      <div class="eyebrow">Tools I use</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills">
+      <div><h3>Programming</h3><div class="stack"><span>Python</span><span>FastAPI</span><span>TypeScript</span><span>Node.js</span><span>NestJS</span><span>Express</span><span>React</span><span>Next.js</span><span>Java / Spring Boot</span></div></div>
+      <div><h3>AI and automation</h3><div class="stack"><span>LLM tool calling</span><span>AI agents</span><span>RAG</span><span>Embeddings</span><span>Structured outputs</span><span>OpenAI / Gemini / Groq</span><span>n8n</span><span>Prompt evaluation</span></div></div>
+      <div><h3>Data and integration</h3><div class="stack"><span>REST APIs</span><span>Webhooks</span><span>Playwright</span><span>PDF/Excel/OCR</span><span>PostgreSQL</span><span>SQLite</span><span>MySQL</span><span>Redis</span><span>Qdrant</span><span>Prisma</span></div></div>
+      <div><h3>Delivery</h3><div class="stack"><span>Git / GitHub</span><span>Docker Compose</span><span>Linux / VPS</span><span>Scheduled jobs</span><span>API docs</span><span>Test cases</span><span>SOPs and handover</span></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Contact</h2>
+      <p>Happy to demo any project above, including the private ones.</p>
+    </div>
+    <div class="contact-card">
+      <div>
+        <span class="label">Email</span>
+        <span class="v mono" id="email">nguyenvoanhduy5@gmail.com</span>
+        <button type="button" class="copy" id="copy-email">Copy</button>
+      </div>
+      <div>
+        <span class="label">GitHub</span>
+        <a href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">nguyenvoanhduy ↗</a>
+      </div>
+      <div>
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">duyvone ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Commit counts are taken from each repository's history as of 27 Nov 2026.</div>
+    <div>Ho Chi Minh City</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filters button');
+  var groups = document.querySelectorAll('section.group');
+  function apply(f) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+    groups.forEach(function (g) { g.hidden = !(f === 'all' || g.dataset.group === f); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+
+  var copyBtn = document.getElementById('copy-email');
+  var email = document.getElementById('email');
+  copyBtn.addEventListener('click', function () {
+    var text = email.textContent.trim();
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copyBtn.textContent = 'Selected';
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = 'Copied'; }, selectIt);
+    } catch (e) { selectIt(); }
+  });
+})();
+</script>
+</body>
+</html>
