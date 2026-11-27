@@ -207,8 +207,8 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
       <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="facts" aria-label="Summary">
-      <div><b>15</b><span>projects with evidence</span></div>
-      <div><b>4</b><span>live systems you can open</span></div>
+      <div><b>16</b><span>projects with evidence</span></div>
+      <div><b>5</b><span>live systems you can open</span></div>
       <div><b>200+</b><span>commits authored by me</span></div>
       <div><b>Jul–Nov</b><span>2026 at Ecolar, full-time</span></div>
     </div>
@@ -269,6 +269,22 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
           <div class="row">
             <a class="btn primary sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Open sign-in page ↗</a>
             <a class="btn sm" href="#zalo-viewer">Project details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener" aria-label="See a reel posted by the content system">
+          <div class="bar"><i></i><i></i><i></i>Facebook page · Tự Sự Của Đất</div>
+          <img src="assets/shots/tusucuadat.webp" alt="Three Vietnamese soil-science infographics made by the system: the 12 soil orders, organic soil improvement, and the soil-plant nutrient cycle." loading="lazy" width="1600" height="1000">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Posting daily</span><span class="badge b-company">Company code</span></div>
+          <h3>Tự Sự Của Đất: Facebook Content on Autopilot</h3>
+          <p>Every night a Claude Code session writes and designs new soil-science posts in Vietnamese. A scheduler then publishes 10 image posts and 10 reels a day to the Facebook page, with a dashboard to review them first.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener">See a posted reel ↗</a>
+            <a class="btn sm" href="#content-autopilot">Project details</a>
           </div>
         </div>
       </div>
@@ -506,6 +522,34 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
             </ul>
           </div>
           <div class="row"><a class="btn sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Open live site ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" id="content-autopilot">
+        <div class="meta">
+          <span class="year">Nov 2026</span>
+          <span>Ecolar · Facebook page</span>
+          <span class="badge b-live">Posting daily</span>
+          <span class="badge b-company">Company code</span>
+        </div>
+        <div class="body">
+          <h4>Tự Sự Của Đất: Facebook Content Automation with Claude Code</h4>
+          <p>A system that runs around the clock on a VPS to produce and publish Vietnamese soil-science content for the Facebook page "Tự Sự Của Đất". Claude Code does the writing and design work; plain Python handles scheduling and posting.</p>
+          <ul>
+            <li>At 01:00 a systemd timer starts Claude Code with a custom skill. It takes the next 10 English soil-science reels from a reference page, rewrites the ideas in Vietnamese and lays them out as 4:5 image albums, 9:16 story frames and reels.</li>
+            <li>Images are rendered from my HTML templates (infographic, quiz, cover, overlay). Reels get speech recognition with faster-whisper, Vietnamese narration with Edge TTS, subtitles and music with ffmpeg.</li>
+            <li>The poster publishes 10 image posts with stories and 10 matching reels a day at fixed Vietnam times through the Facebook Graph API. Files are uploaded under a temporary name and renamed when complete, so a half-copied post is never published.</li>
+            <li>A dashboard to review posts, edit captions, reorder the queue, pull a post back or post it now. A lock prevents the same post from going out twice.</li>
+          </ul>
+          <div class="stack"><span>Claude Code</span><span>Python</span><span>Facebook Graph API</span><span>ffmpeg</span><span>faster-whisper</span><span>Edge TTS</span><span>HTML templates</span><span>systemd</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Evidence</span>
+            <ul>
+              <li>Posts are live on the page, for example <a href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener">a reel posted on 23 Nov 2026 ↗</a></li>
+              <li>53 content jobs produced by the pipeline; posting log and a result file with the Facebook post ID for every post</li>
+              <li>Runs under its own non-root Linux user; a written brief lets another person or Claude session add content without breaking the queue</li>
+            </ul>
+          </div>
         </div>
       </article>
     </section>
@@ -808,8 +852,8 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
       <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="facts" aria-label="Tóm tắt">
-      <div><b>15</b><span>dự án có bằng chứng</span></div>
-      <div><b>4</b><span>hệ thống mở xem được</span></div>
+      <div><b>16</b><span>dự án có bằng chứng</span></div>
+      <div><b>5</b><span>hệ thống mở xem được</span></div>
       <div><b>200+</b><span>commit do tôi viết</span></div>
       <div><b>T7–T11</b><span>2026, toàn thời gian tại Ecolar</span></div>
     </div>
@@ -869,6 +913,22 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
           <div class="row">
             <a class="btn primary sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Mở trang đăng nhập ↗</a>
             <a class="btn sm" href="#zalo-viewer-vi">Chi tiết dự án</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener" aria-label="Xem một reel do hệ thống đăng">
+          <div class="bar"><i></i><i></i><i></i>Fanpage · Tự Sự Của Đất</div>
+          <img src="assets/shots/tusucuadat.webp" alt="Ba infographic khoa học đất tiếng Việt do hệ thống làm: 12 bộ đất, cải tạo đất hữu cơ, chu trình dinh dưỡng đất và cây." loading="lazy" width="1600" height="1000">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Đăng mỗi ngày</span><span class="badge b-company">Mã nguồn công ty</span></div>
+          <h3>Tự Sự Của Đất: Tự động làm và đăng nội dung Facebook</h3>
+          <p>Mỗi đêm một phiên Claude Code tự viết và thiết kế bài khoa học đất bằng tiếng Việt. Bộ hẹn giờ sau đó đăng 10 bài ảnh và 10 reel mỗi ngày lên fanpage, có bảng điều khiển để duyệt trước.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener">Xem một reel đã đăng ↗</a>
+            <a class="btn sm" href="#content-autopilot-vi">Chi tiết dự án</a>
           </div>
         </div>
       </div>
@@ -1104,6 +1164,34 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
             </ul>
           </div>
           <div class="row"><a class="btn sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Mở trang ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" id="content-autopilot-vi">
+        <div class="meta">
+          <span class="year">T11/2026</span>
+          <span>Ecolar · fanpage Facebook</span>
+          <span class="badge b-live">Đăng mỗi ngày</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Tự Sự Của Đất: Tự động hóa nội dung Facebook bằng Claude Code</h4>
+          <p>Hệ thống chạy 24/7 trên VPS, tự làm và đăng nội dung khoa học đất tiếng Việt cho fanpage "Tự Sự Của Đất". Claude Code lo phần viết và thiết kế; Python lo phần hẹn giờ và đăng bài.</p>
+          <ul>
+            <li>01:00 mỗi đêm, timer systemd khởi động Claude Code với một skill tự viết. Nó lấy 10 reel khoa học đất tiếng Anh tiếp theo từ một page tham khảo, viết lại ý tưởng bằng tiếng Việt và dàn thành album ảnh 4:5, khung Tin 9:16 và reel.</li>
+            <li>Ảnh được render từ bộ template HTML tôi viết (infographic, quiz, ảnh bìa, lớp phủ). Reel được nhận dạng giọng nói bằng faster-whisper, lồng tiếng Việt bằng Edge TTS, ghép phụ đề và nhạc bằng ffmpeg.</li>
+            <li>Bộ đăng đưa lên 10 bài ảnh kèm Tin và 10 reel cùng nội dung mỗi ngày, theo khung giờ cố định, qua Facebook Graph API. File được tải lên dưới tên tạm rồi mới đổi tên, nên không bao giờ đăng bài đang chép dở.</li>
+            <li>Bảng điều khiển để duyệt bài, sửa caption, đổi thứ tự hàng đợi, rút bài lại hoặc đăng ngay. Có khóa chống đăng trùng.</li>
+          </ul>
+          <div class="stack"><span>Claude Code</span><span>Python</span><span>Facebook Graph API</span><span>ffmpeg</span><span>faster-whisper</span><span>Edge TTS</span><span>Template HTML</span><span>systemd</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Bài đang có trên fanpage, ví dụ <a href="https://www.facebook.com/reel/29378755131741555/" target="_blank" rel="noopener">reel đăng ngày 23/11/2026 ↗</a></li>
+              <li>53 bộ nội dung do pipeline làm ra; nhật ký đăng bài và file kết quả kèm ID bài Facebook cho từng bài</li>
+              <li>Chạy dưới user Linux riêng, không có quyền root; có tài liệu hướng dẫn để người khác hoặc phiên Claude khác thêm nội dung mà không làm hỏng hàng đợi</li>
+            </ul>
+          </div>
         </div>
       </article>
     </section>
