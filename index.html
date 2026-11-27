@@ -158,6 +158,11 @@ details.figure figcaption { padding: 8px 14px; font-size: 12.5px; color: var(--m
 
 footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 
+/* Language switch */
+nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.lang-btn { font: 600 13px var(--font-body); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.lang-btn:hover { border-color: var(--accent); }
+
 @media (max-width: 760px) {
   .system { grid-template-columns: minmax(0, 1fr); }
   .system:nth-child(even) .shot { order: 0; }
@@ -171,16 +176,20 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; 
 </head>
 <body>
 
+<div class="lang" data-lang="en" lang="en">
 <nav class="top" aria-label="Sections">
   <div class="wrap">
     <a class="brand" href="#top">Anh Duy</a>
-    <ul>
-      <li><a href="#live">Live systems</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="right">
+      <ul>
+        <li><a href="#live">Live systems</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" class="lang-btn" data-set-lang="vi" lang="vi" aria-label="Xem bằng tiếng Việt">Tiếng Việt</button>
+    </div>
   </div>
 </nav>
 
@@ -298,11 +307,11 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; 
     </div>
 
     <div class="filters" role="group" aria-label="Filter projects">
-      <button type="button" id="f-all" data-filter="all" aria-pressed="true">All projects</button>
-      <button type="button" id="f-bots" data-filter="bots" aria-pressed="false">Chatbots</button>
-      <button type="button" id="f-ai" data-filter="ai" aria-pressed="false">AI agents and data</button>
-      <button type="button" id="f-biz" data-filter="biz" aria-pressed="false">Business systems</button>
-      <button type="button" id="f-eng" data-filter="eng" aria-pressed="false">Applied engineering</button>
+      <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+      <button type="button" data-filter="bots" aria-pressed="false">Chatbots</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI agents and data</button>
+      <button type="button" data-filter="biz" aria-pressed="false">Business systems</button>
+      <button type="button" data-filter="eng" aria-pressed="false">Applied engineering</button>
     </div>
 
     <section class="group" data-group="bots">
@@ -746,8 +755,8 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; 
     <div class="contact-card">
       <div>
         <span class="label">Email</span>
-        <span class="v mono" id="email">nguyenvoanhduy5@gmail.com</span>
-        <button type="button" class="copy" id="copy-email">Copy</button>
+        <span class="v mono email">nguyenvoanhduy5@gmail.com</span>
+        <button type="button" class="copy" data-done="Copied" data-selected="Selected">Copy</button>
       </div>
       <div>
         <span class="label">GitHub</span>
@@ -765,29 +774,646 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); display: grid; 
     <div>Ho Chi Minh City</div>
   </footer>
 </div>
+</div>
+
+<!-- ===================== TIẾNG VIỆT ===================== -->
+<div class="lang" data-lang="vi" lang="vi" hidden>
+<nav class="top" aria-label="Mục lục">
+  <div class="wrap">
+    <a class="brand" href="#top-vi">Anh Duy</a>
+    <div class="right">
+      <ul>
+        <li><a href="#live-vi">Hệ thống đang chạy</a></li>
+        <li><a href="#projects-vi">Dự án</a></li>
+        <li><a href="#experience-vi">Kinh nghiệm</a></li>
+        <li><a href="#skills-vi">Kỹ năng</a></li>
+        <li><a href="#contact-vi">Liên hệ</a></li>
+      </ul>
+      <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-label="View in English">English</button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top-vi">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Hồ sơ dự án · 2026</div>
+      <h1>Nguyễn Võ Anh Duy</h1>
+      <div class="role">Forward Deployed Engineer · AI Operations</div>
+    </div>
+    <p class="intro">Tôi biến yêu cầu nghiệp vụ thành công cụ chạy được: AI agent trên Zalo và Messenger, hệ thống báo giá, pipeline dữ liệu và ứng dụng nội bộ cho đội kinh doanh, sản xuất và nông nghiệp. Bên dưới là các hệ thống bạn có thể mở ngay, sau đó là từng dự án trong CV kèm bằng chứng.</p>
+    <div class="cta">
+      <a class="btn primary" href="#live-vi">Mở các hệ thống đang chạy</a>
+      <a class="btn" href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="facts" aria-label="Tóm tắt">
+      <div><b>15</b><span>dự án có bằng chứng</span></div>
+      <div><b>4</b><span>hệ thống mở xem được</span></div>
+      <div><b>200+</b><span>commit do tôi viết</span></div>
+      <div><b>T7–T11</b><span>2026, toàn thời gian tại Ecolar</span></div>
+    </div>
+  </header>
+
+  <section class="section" id="live-vi">
+    <div class="section-head">
+      <div class="eyebrow">Đang chạy</div>
+      <h2>Hệ thống bạn có thể mở</h2>
+      <p>Các hệ thống này đã triển khai và đang chạy thật. Ảnh chụp ngày 27/11/2026.</p>
+    </div>
+
+    <div class="systems">
+      <div class="system">
+        <a class="shot" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener" aria-label="Mở trang PomeloTrace">
+          <div class="bar"><i></i><i></i><i></i>digitalagriculture.ecolar.vn</div>
+          <img src="assets/shots/pomelotrace.webp" alt="Trang chủ Cổng Nông nghiệp số Ecolar: vườn bưởi với tiêu đề Cổng Nông Nghiệp Số và Truy Xuất Vùng Trồng." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Đang chạy</span><span class="badge b-private">Repo riêng tư</span></div>
+          <h3>PomeloTrace: Cổng Nông nghiệp số</h3>
+          <p>Cổng thông tin của Ecolar cho nông hộ trồng bưởi xuất khẩu: đăng ký vườn, nhật ký VietGAP, mã số vùng trồng, bảng giá, truy xuất QR và trợ lý AI. Tôi viết 106 trên 135 commit.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Mở trang ↗</a>
+            <a class="btn sm" href="#pomelotrace-vi">Chi tiết dự án</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener" aria-label="Mở chat báo giá BBAS">
+          <div class="bar"><i></i><i></i><i></i>14.225.192.24:8686/chat</div>
+          <img src="assets/shots/bbas-quote.webp" alt="Chat báo giá BBAS yêu cầu nhập tên và mã PIN trước khi báo giá." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Đang chạy</span><span class="badge b-company">Hệ thống của khách</span></div>
+          <h3>Chat báo giá BBAS</h3>
+          <p>Công cụ báo giá mà phòng kế toán Bao Bì Ánh Sáng dùng hằng ngày từ 17/11/2026. Nhân viên nhập quy cách bao và nhận giá ngay, kèm giá cũ của cùng khách hàng.</p>
+          <p class="note">Cần mã PIN nhân viên để đăng nhập vì hệ thống chứa giá thật của khách. Tôi có thể demo bằng tài khoản thử khi phỏng vấn.</p>
+          <div class="row">
+            <a class="btn primary sm" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener">Mở trang đăng nhập ↗</a>
+            <a class="btn sm" href="#bbas-quotation-vi">Chi tiết dự án</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://bot.ecolar.vn" target="_blank" rel="noopener" aria-label="Mở Zalo Viewer">
+          <div class="bar"><i></i><i></i><i></i>bot.ecolar.vn</div>
+          <img src="assets/shots/zalo-viewer.webp" alt="Hướng dẫn nhân viên thêm Zalo Viewer ra màn hình iPhone: mở Safari, vào bot.ecolar.vn và đăng nhập bằng mã PIN." loading="lazy" width="1080" height="675">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Đang chạy</span><span class="badge b-company">Mã nguồn công ty</span></div>
+          <h3>Zalo Viewer: Một hộp thư cho tất cả bot Zalo</h3>
+          <p>Nhân viên Ecolar đọc và trả lời hội thoại của mọi bot Zalo của công ty (đất, bưởi, gà và các bot khác) trên một trang, bằng máy tính hoặc như app trên điện thoại.</p>
+          <p class="note">Cần mã PIN nhân viên để đăng nhập vì trang hiện tin nhắn thật của khách. Tôi có thể demo bằng tài khoản thử khi phỏng vấn.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Mở trang đăng nhập ↗</a>
+            <a class="btn sm" href="#zalo-viewer-vi">Chi tiết dự án</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="system">
+        <a class="shot" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener" aria-label="Mở cửa hàng Balii SleepWear">
+          <div class="bar"><i></i><i></i><i></i>balii.ntthuha.id.vn</div>
+          <img src="assets/shots/balii.webp" alt="Trang chủ cửa hàng Balii SleepWear với tiêu đề Giấc Ngủ Ngọt Ngào Trong Lụa Mềm Mại." loading="lazy" width="1280" height="800">
+        </a>
+        <div class="text">
+          <div class="row"><span class="badge b-live">Đang chạy</span><span class="badge b-public">Repo công khai</span></div>
+          <h3>Cửa hàng Balii SleepWear</h3>
+          <p>Đồ án tốt nghiệp, nhóm 2 người: cửa hàng đồ ngủ trực tuyến chạy được, có danh mục, giỏ hàng, thanh toán, tài khoản và trang quản trị. Tôi viết 69 trên 98 commit.</p>
+          <p class="note">Website phục vụ mục đích học thuật, không phải shop bán thật. Trang tự thông báo điều này khi mở.</p>
+          <div class="row">
+            <a class="btn primary sm" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener">Mở trang ↗</a>
+            <a class="btn sm" href="https://github.com/nguyenvoanhduy/Balii-ecommerce-platform" target="_blank" rel="noopener">Mã nguồn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects-vi">
+    <div class="section-head">
+      <div class="eyebrow">Tất cả dự án</div>
+      <h2>Tôi đã làm gì, và kiểm chứng ở đâu</h2>
+      <p>Phần lớn công việc làm cho Ecolar và khách hàng của Ecolar nên mã nguồn là riêng tư. Mỗi dự án ghi rõ những gì tôi có thể cho xem: số commit trong lịch sử repo, file test và tài liệu đã bàn giao. Tôi có thể mở bất kỳ repo riêng tư nào để trình bày khi phỏng vấn.</p>
+    </div>
+    <div class="legend">
+      <span><span class="badge b-public">Công khai</span> mã nguồn hoặc demo ai cũng mở được</span>
+      <span><span class="badge b-private">Repo riêng tư</span> trên GitHub của tôi, cấp quyền khi cần</span>
+      <span><span class="badge b-company">Mã nguồn công ty</span> thuộc Ecolar hoặc khách hàng</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Lọc dự án">
+      <button type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-filter="bots" aria-pressed="false">Chatbot</button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI agent và dữ liệu</button>
+      <button type="button" data-filter="biz" aria-pressed="false">Hệ thống nghiệp vụ</button>
+      <button type="button" data-filter="eng" aria-pressed="false">Kỹ thuật ứng dụng</button>
+    </div>
+
+    <section class="group" data-group="bots">
+      <h3>Chatbot trên Zalo và Messenger</h3>
+
+      <article class="project" id="msvt-agent-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · nông sản xuất khẩu</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Bot Bưởi Xuất Khẩu: Agent làm hồ sơ mã số vùng trồng</h4>
+          <p>Trợ lý chat giúp nông hộ trồng bưởi và sầu riêng chuẩn bị hồ sơ xin mã số vùng trồng (MSVT) để xuất khẩu. Bot thu thập thông tin vườn qua web chat hoặc Zalo, kiểm tra thuốc BVTV theo quy định Việt Nam và thị trường nhập khẩu, rồi tạo bản nháp hồ sơ DOCX để người phụ trách duyệt.</p>
+          <ul>
+            <li>Một server FastAPI nhận tin từ web chat, Zalo cá nhân, Zalo Bot, Zalo OA và CLI, rồi chuyển vào một vòng lặp agent duy nhất.</li>
+            <li>Agent gọi khoảng 20 công cụ. Quy tắc nghiệp vụ (hoạt chất cấm, thời gian cách ly, trường bắt buộc của hồ sơ) nằm trong code, không nằm trong prompt.</li>
+            <li>Luôn xin phép lưu thông tin trước; kiểm tra đủ trường bắt buộc và người dùng xác nhận rồi mới tạo hồ sơ. Mọi thay đổi đều được lưu lịch sử.</li>
+            <li>Kết nối được nhiều nhà cung cấp LLM (Claude, Gemini, DeepSeek, chuẩn OpenAI), chọn bằng cấu hình.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>LLM tool calling</span><span>SQLite</span><span>Zalo</span><span>Docker</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>13 module test với LLM giả lập: vòng lặp agent, quy tắc, hồ sơ, công cụ, endpoint Zalo</li>
+              <li>Dockerfile, docker-compose và script triển khai Linux/VPS</li>
+              <li>Tài liệu luồng bot viết cho đội nghiệp vụ kiểm tra logic (xem bên dưới)</li>
+            </ul>
+          </div>
+          <details class="figure">
+            <summary>Xem tài liệu luồng của bot</summary>
+            <figure style="margin:0">
+              <div class="scroll"><img src="assets/msvt-agent-flow.png" alt="Sơ đồ luồng bot Bưởi Xuất Khẩu: các kênh vào một server và agent, luồng phiên từ xin phép đến chọn việc, kiểm tra thuốc BVTV, kiểm tra thu hoạch và tạo hồ sơ." loading="lazy"></div>
+              <figcaption>Tôi viết để kỹ sư nông nghiệp xác nhận từng quy tắc bot áp dụng. Gồm 5 hình: kiến trúc, luồng phiên, kiểm tra thuốc, kiểm tra thu hoạch, tạo hồ sơ.</figcaption>
+            </figure>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="chicken-bots-vi">
+        <div class="meta">
+          <span class="year">T7–T9/2026</span>
+          <span>Ecolar · bán gà giống</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Bot bán gà Ai Cập (Zalo và Facebook)</h4>
+          <p>Các bot tư vấn và báo giá gà Ai Cập siêu trứng của Ecolar trên Zalo và fanpage Facebook, rồi chuyển khách có nhu cầu cho đội sale.</p>
+          <ul>
+            <li>Bot Facebook Messenger chia 4 tầng: gateway kiểm chữ ký HMAC của Meta và xếp hàng tin nhắn, agent giữ hội thoại, service MCP quản lý giá và dữ liệu khách, kho tri thức được chèn theo từng lượt khi cần.</li>
+            <li>Giá lấy từ bảng tính của trại: 1.872 ô giá (39 tỉnh × 6 khoảng tuổi × 8 mức số lượng). Bot báo giá theo bảng, không tự nhớ hay tự đoán.</li>
+            <li>Bot Zalo chăm sóc khách có truy xuất tri thức trên Qdrant, chấm điểm lead (nóng, ấm, lạnh) và chuyển cho nhân viên sale. Câu bot không trả lời được sẽ vào Google Sheet để quản lý viết câu trả lời đúng cho bot học.</li>
+            <li>Bot Zalo trong nhóm sale: nhắn "85 ngày Đà Nẵng 9 con" là có giá kèm sọt, vận chuyển và VAT, đọc từ Google Sheets 5 phút một lần.</li>
+          </ul>
+          <div class="stack"><span>TypeScript</span><span>Node.js</span><span>Hermes Agent</span><span>MCP</span><span>Messenger API</span><span>zca-js</span><span>Qdrant</span><span>Gemini</span><span>Google Sheets</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Bot Facebook: 5.035 dòng mã sản phẩm và 334 test tự động đạt, đo trên server ngày 5/9/2026</li>
+              <li>Báo cáo rà soát bảo mật và độ tin cậy tôi viết trước khi thêm khách hàng thứ hai; đã tìm ra và tái hiện lỗi có thể gửi tin của khách này qua fanpage của khách khác</li>
+              <li>Kịch bản chốt sale, FAQ và dữ liệu huấn luyện trên Excel; báo cáo chi phí API theo tháng</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="soil-bot-vi">
+        <div class="meta">
+          <span class="year">T10–T11/2026</span>
+          <span>Ecolar · nông dân</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Bot Cải Tạo Đất</h4>
+          <p>Bot Zalo đóng vai chuyên gia đất trong nhóm canh tác hữu cơ của Ecolar. Bot hỏi rõ cây trồng, tỉnh và biểu hiện của đất trước khi tư vấn bón vôi hay cải tạo đất.</p>
+          <ul>
+            <li>Quản trị nhóm tắt hoặc bật bot cho từng nhóm bằng cách nhắn riêng "tắt 1" hoặc "bật 1".</li>
+            <li>Hội thoại thật được xuất ra và rà soát. Chỗ nào người dùng chỉnh bot, phần chỉnh đó thành dữ liệu huấn luyện qua plugin tự học.</li>
+            <li>Giọng trả lời theo bộ hướng dẫn viết dựa trên cách kỹ sư nông nghiệp của công ty nói chuyện với bà con.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Hermes Agent</span><span>Zalo</span><span>Google Sheets</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Hướng dẫn bật/tắt bot cho quản trị nhóm; bản xuất hội thoại thật dùng để huấn luyện</li>
+              <li>Plugin tự học có test riêng và script kiểm tra trên bản đang chạy</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="contract-bot-vi">
+        <div class="meta">
+          <span class="year">T7–T8/2026</span>
+          <span>Khách hàng: nhà sản xuất bao bì</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Bot Zalo làm hợp đồng, đơn hàng và chứng từ thanh toán</h4>
+          <p>Nhân viên nhắn trong nhóm Zalo kiểu "@Agent viết hợp đồng cho công ty X, 1.000 bao PP dệt giá 3.500đ" và nhận lại file Word hoặc PDF đã điền sẵn.</p>
+          <ul>
+            <li>Một lệnh gọi Gemini tự phân loại yêu cầu: điền bất kỳ mẫu nào trong kho (hợp đồng, hóa đơn, phiếu yêu cầu sản xuất), làm báo cáo doanh thu, hoặc tóm tắt hội thoại.</li>
+            <li>Lưu địa chỉ, mã số thuế và người đại diện của từng khách, lần sau chỉ cần gọi tên tắt của công ty.</li>
+            <li>Bot kế toán riêng đọc hợp đồng, xác nhận đơn hàng hoặc hóa đơn rồi lập đề nghị tạm ứng và thanh toán. VAT, phần trăm tạm ứng và số tiền bằng chữ khớp số của kế toán đến từng đồng.</li>
+            <li>Lệnh "@Base" biến xác nhận đơn hàng đã duyệt thành công việc trên Base Workflow, đính kèm file PDF gốc.</li>
+          </ul>
+          <div class="stack"><span>n8n</span><span>Node.js</span><span>Express</span><span>Gemini</span><span>zca-js</span><span>Mẫu Word</span><span>LibreOffice</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Test đầu-cuối cho mọi chức năng: tóm tắt, doanh thu, báo giá, hợp đồng có nhớ khách, phiếu sản xuất</li>
+              <li>Tài liệu vận hành bot kế toán và hướng dẫn cài đặt bot chứng từ</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="zalo-viewer-vi">
+        <div class="meta">
+          <span class="year">T11/2026</span>
+          <span>Ecolar · vận hành</span>
+          <span class="badge b-live">Đang chạy</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Zalo Viewer: Một hộp thư cho tất cả bot Zalo</h4>
+          <p>Trang web hiện hội thoại của tất cả bot Zalo của công ty (đất, bưởi, gà và các bot khác) theo giao diện giống Zalo, để nhân viên xem bot đã trả lời gì và tự nhắn khi cần.</p>
+          <ul>
+            <li>Ba loại mã PIN: toàn quyền với mọi bot, nhóm và tin nhắn riêng, được nhắn tin; chỉ xem nhóm của bot đất và bot bưởi; và quyền xem nhóm như trên nhưng được nhắn tin.</li>
+            <li>Đánh dấu tin chưa ai trả lời, gắn nhãn hội thoại, bật/tắt từng bot theo nhóm.</li>
+            <li>Cài ra màn hình iPhone như một app, kèm hướng dẫn một trang cho nhân viên.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>JavaScript</span><span>PWA</span><span>Caddy</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Đang chạy tại <code>bot.ecolar.vn</code>, đăng nhập bằng mã PIN nhân viên</li>
+              <li>Script test cho nhãn, báo giá, tin chưa trả lời và tài khoản bot bổ sung; hướng dẫn dùng trên iPhone</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="https://bot.ecolar.vn" target="_blank" rel="noopener">Mở trang đăng nhập ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="ai">
+      <h3>AI agent và dữ liệu</h3>
+
+      <article class="project" id="social-listening-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · marketing</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Social Listening và nghiên cứu thị trường</h4>
+          <p>Pipeline nghiên cứu cho bốn sản phẩm từ bưởi. Hệ thống thu thập thảo luận và dữ liệu thị trường, dùng LLM phân loại, rồi xuất insight hằng tuần, lịch nội dung và báo cáo thị trường hằng tháng đọc được trên điện thoại.</p>
+          <ul>
+            <li>Bộ thu thập từ Google News, YouTube, website đối thủ và số liệu xuất nhập khẩu UN Comtrade theo mã HS; tùy chọn nguồn Apify cho nhóm Facebook và quét kệ Shopee.</li>
+            <li>LLM phân loại có bước kiểm tra bằng chứng và phản biện. Mỗi ý tưởng nội dung phải được người duyệt trong Excel rồi mới vào lịch.</li>
+            <li>Tác vụ định kỳ gửi kết quả qua Zalo, lỗi thì chuyển sang email, và luôn ghi log thông báo.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>HTTP APIs</span><span>SQLite</span><span>pandas</span><span>LLMs</span><span>Zalo</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>CLI với các lệnh <code>sl collect</code>, <code>sl enrich</code>, <code>sl weekly</code>, <code>sl calendar</code>, <code>sl report</code></li>
+              <li>Smoke test chạy toàn bộ pipeline với LLM giả lập, không tốn phí API</li>
+              <li>Hướng dẫn cài đặt và kế hoạch nghiên cứu cho từng sản phẩm</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="pomelotrace-vi">
+        <div class="meta">
+          <span class="year">T9–T11/2026</span>
+          <span>Ecolar · nông nghiệp</span>
+          <span class="badge b-live">Đang chạy</span>
+          <span class="badge b-private">Repo riêng tư</span>
+        </div>
+        <div class="body">
+          <h4>PomeloTrace: Nhật ký canh tác AI và tuân thủ</h4>
+          <p>Nhật ký canh tác cho vườn bưởi và sầu riêng xuất khẩu. Nông hộ nhắn vài dòng, AI chuyển thành bản nháp nhật ký để người phụ trách xác nhận. Kiểm tra tuân thủ, nhắc việc và báo cáo sẵn sàng chạy theo quy tắc cố định, tách riêng khỏi AI.</p>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>MinIO</span><span>n8n</span><span>Docker Compose</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Đang chạy tại <code>digitalagriculture.ecolar.vn</code></li>
+              <li>Repo <code>github.com/nguyenvoanhduy/Digital_Agriculture</code>: tôi viết 106 trên 135 commit</li>
+              <li>112 file test trong repo; hướng dẫn triển khai VPS</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="https://digitalagriculture.ecolar.vn" target="_blank" rel="noopener">Mở trang ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="biz">
+      <h3>Hệ thống nghiệp vụ và tự động hóa</h3>
+
+      <article class="project" id="bbas-quotation-vi">
+        <div class="meta">
+          <span class="year">T10–T11/2026</span>
+          <span>Khách hàng: Bao Bì Ánh Sáng (BBAS)</span>
+          <span class="badge b-live">Đang chạy</span>
+          <span class="badge b-company">Hệ thống của khách</span>
+        </div>
+        <div class="body">
+          <h4>Trợ lý báo giá BBAS và chuyển đổi dữ liệu cũ</h4>
+          <p>Công cụ báo giá cho một nhà sản xuất bao bì. Nhân viên sale và kế toán mô tả sản phẩm trong khung chat và nhận giá tính từ quy tắc vật tư, nhân công và lợi nhuận, kèm giá cũ của cùng khách hàng.</p>
+          <ul>
+            <li>Tỷ lệ phối trộn vật tư, nhân công và lợi nhuận là thông số chỉnh được, không cố định trong code. Có trang riêng cho chat, khách cũ, đơn giá và quản trị, mỗi trang có mã PIN và tự khóa khi nhập sai nhiều lần.</li>
+            <li>Script Playwright xuất công việc và file đính kèm từ hệ thống Base Workflow cũ. Báo giá Excel và PDF được đọc (có OCR cho bản scan) và gộp thành một lịch sử SQLite và Excel.</li>
+            <li>Các trường hợp giá đặc biệt và các bước bàn giao được ghi thành tài liệu cho khách.</li>
+          </ul>
+          <div class="stack"><span>Node.js</span><span>Python</span><span>Playwright</span><span>SQLite</span><span>Excel/PDF</span><span>OCR</span><span>Zalo</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Phòng kế toán của khách dùng hằng ngày từ 17/11/2026</li>
+              <li>Bộ bàn giao giao cho khách ngày 16/11/2026, kèm tài liệu hướng dẫn</li>
+            </ul>
+          </div>
+          <div class="row"><a class="btn sm" href="http://14.225.192.24:8686/chat" target="_blank" rel="noopener">Mở trang đăng nhập ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" id="ecolar-platform-vi">
+        <div class="meta">
+          <span class="year">T10/2026</span>
+          <span>Ecolar · dự án nhóm</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Sàn giao dịch EcoLar</h4>
+          <p>Sàn giao dịch nông sản: nhập hàng, lô, kiểm định chất lượng, đơn hàng, công việc hiện trường và kế toán. Tôi làm các module backend, nền tảng ứng dụng mobile và script phát hành.</p>
+          <ul>
+            <li>Hợp đồng API và module backend có phân quyền phía server, RPC theo giao dịch, chống xử lý trùng và nhật ký kiểm toán.</li>
+            <li>Đăng nhập OTP qua số điện thoại và quản lý phiên trong app Expo; màn hình theo vai trò có tiêu chí nghiệm thu bằng văn bản.</li>
+            <li>Script phát hành, kiểm tra sức khỏe và rollback trên VPS.</li>
+          </ul>
+          <div class="stack"><span>NestJS</span><span>Supabase</span><span>PostgreSQL</span><span>Expo</span><span>React Native</span><span>TypeScript</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Repo của tổ chức <code>ECOLAR-GREEN-LIFESTYLE/ecolar-spx-be</code>, <code>-mobile</code>, <code>-fe</code></li>
+              <li>Commit của tôi: 28/93 ở backend, 5/12 ở mobile, 2/4 ở web</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="lead-assignment-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · kinh doanh</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Tự động chia lead cho sale</h4>
+          <p>Lead mới trong Google Sheet được chia lần lượt cho từng nhân viên sale và báo qua Zalo, không lead nào phải chờ người nhận.</p>
+          <ul>
+            <li>Kiểm tra số điện thoại, chống trùng và ghi thời gian.</li>
+            <li>Sale tự báo bận; quản lý gửi lại thông báo bằng tay khi cần.</li>
+          </ul>
+          <div class="stack"><span>Google Apps Script</span><span>Google Sheets</span><span>Zalo Bot API</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul><li>Mã Apps Script và hướng dẫn cài đặt cho đội sale</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="shared-inbox-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · chăm sóc khách hàng</span>
+          <span class="badge b-private">Repo riêng tư</span>
+        </div>
+        <div class="body">
+          <h4>Hộp thư chung và tự động hóa hội thoại khách hàng</h4>
+          <p>Một hộp thư cho hội thoại fanpage Facebook và Messenger, có trả lời, chia lead và cập nhật trực tiếp cho đội sale.</p>
+          <ul>
+            <li>Bản thử kết nối tài khoản Facebook cá nhân, và luồng chuyển bình luận sang Messenger có kèm thông tin khách.</li>
+            <li>Xử lý dự phòng khi trả lời tự động thất bại, kèm tài liệu dịch vụ.</li>
+          </ul>
+          <div class="stack"><span>Node.js</span><span>TypeScript</span><span>Meta APIs</span><span>Playwright</span><span>RAG</span><span>n8n</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul><li>Repo <code>github.com/nguyenvoanhduy/ecolar-fb-chatwoot</code> (cầu nối Facebook sang Chatwoot)</li></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="group" data-group="eng">
+      <h3>Kỹ thuật ứng dụng</h3>
+
+      <article class="project" id="camera-ai-vi">
+        <div class="meta">
+          <span class="year">T10/2026</span>
+          <span>Ecolar · trại gà</span>
+          <span class="badge b-private">Repo riêng tư</span>
+        </div>
+        <div class="body">
+          <h4>CameraAI đếm gà</h4>
+          <p>Đếm gà đi qua vạch trước camera IP, để trại kiểm số lượng giao nhận mà không phải đếm tay.</p>
+          <ul>
+            <li>Nhận hình từ camera RTSP, nhận diện và theo dõi bằng ONNX Runtime, đếm theo hướng đi qua vạch.</li>
+            <li>Lưu lịch sử phiên đếm, xuất CSV/Excel; bộ dữ liệu test dùng chung cho logic đếm.</li>
+            <li>App Windows có bộ cài và bản portable, kèm app mobile Flutter.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>PySide6</span><span>ONNX Runtime</span><span>RTSP</span><span>Flutter</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul>
+              <li>Repo <code>github.com/nguyenvoanhduy/chicken-counter</code>: 14 commit, đều do tôi viết</li>
+              <li>Đã build APK Android và bộ cài Windows; cấu hình CI GitHub Actions và Codemagic</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="publishing-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Ecolar · marketing và đào tạo</span>
+          <span class="badge b-company">Mã nguồn công ty</span>
+        </div>
+        <div class="body">
+          <h4>Tự động đăng bài và làm video bài giảng</h4>
+          <p>Công cụ giúp một nhóm nhỏ đăng bài lên nhiều tài khoản mạng xã hội và làm video đào tạo mà không cần dựng tay.</p>
+          <ul>
+            <li>Đăng bài nhiều tài khoản YouTube, Facebook, TikTok: mỗi tài khoản một profile trình duyệt riêng, hẹn giờ, tự thử lại và chụp màn hình mỗi khi lỗi.</li>
+            <li>Video bài giảng tạo từ kịch bản JSON, có lồng tiếng, phụ đề và script render vừa sức một VPS nhỏ.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>Node.js</span><span>Playwright</span><span>FFmpeg</span><span>TTS</span><span>Linux/VPS</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul><li>App đăng bài, pipeline nội dung và công cụ dựng video, mỗi cái có hướng dẫn sử dụng; các video bài giảng đã render</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="balii-vi">
+        <div class="meta">
+          <span class="year">2026</span>
+          <span>Đồ án tốt nghiệp · nhóm 2 người</span>
+          <span class="badge b-live">Đang chạy</span>
+          <span class="badge b-public">Công khai</span>
+        </div>
+        <div class="body">
+          <h4>Sàn thương mại điện tử Balii SleepWear</h4>
+          <p>Cửa hàng đồ ngủ trực tuyến có phía khách hàng và phía quản trị: danh mục, giỏ hàng, thanh toán và tài khoản.</p>
+          <ul>
+            <li>API và mô hình dữ liệu, test case, tài liệu đơn hàng và thanh toán, cấu hình Docker Compose.</li>
+          </ul>
+          <div class="stack"><span>Next.js</span><span>TypeScript</span><span>NestJS</span><span>PostgreSQL</span><span>Redis</span></div>
+          <div class="evidence">
+            <span class="label">Bằng chứng</span>
+            <ul><li>Đang chạy tại <code>balii.ntthuha.id.vn</code></li><li>Tôi viết 69 trên 98 commit trên GitHub</li></ul>
+          </div>
+          <div class="row">
+            <a class="btn sm" href="https://balii.ntthuha.id.vn" target="_blank" rel="noopener">Mở trang ↗</a>
+            <a class="btn sm" href="https://github.com/nguyenvoanhduy/Balii-ecommerce-platform" target="_blank" rel="noopener">Mã nguồn ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project" id="minigame-vi">
+        <div class="meta">
+          <span class="year">T11/2026</span>
+          <span>Ecolar</span>
+          <span class="badge b-public">Công khai</span>
+        </div>
+        <div class="body">
+          <h4>Game lật hình Ecolar</h4>
+          <p>Game nhỏ lật hình tìm cặp giống nhau, làm cho Ecolar.</p>
+          <div class="row"><a class="btn sm" href="https://github.com/nguyenvoanhduy/ecolar-minigame" target="_blank" rel="noopener">Mã nguồn ↗</a></div>
+        </div>
+      </article>
+    </section>
+  </section>
+
+  <section class="section" id="experience-vi">
+    <div class="section-head">
+      <div class="eyebrow">Làm việc và học tập</div>
+      <h2>Kinh nghiệm</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="when">T7/2026 – T11/2026</span>
+        <div>
+          <h3>Ecolar</h3>
+          <div class="sub">Nhân viên chính thức · Tự động hóa AI và hệ thống web · <a href="https://ecolar.vn" target="_blank" rel="noopener">ecolar.vn ↗</a></div>
+          <p>Biến yêu cầu của đội kinh doanh và vận hành thành chatbot, công cụ báo giá, luồng chứng từ, pipeline dữ liệu và ứng dụng nội bộ, cho Ecolar và khách hàng BBAS. Kết nối Messenger và Zalo với LLM agent, có kiểm tra dữ liệu, hàng đợi gửi tin, phương án dự phòng và chuyển cho người thật. Viết test case, rà soát câu trả lời của AI, theo dõi độ trễ và chi phí API, viết hướng dẫn cài đặt và bàn giao.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">T3/2026 – T6/2026</span>
+        <div>
+          <h3>FPT IS, Khối Ngân hàng</h3>
+          <div class="sub">Thực tập sinh lập trình</div>
+          <p>Java và Spring Boot, thiết kế REST API và khái niệm Kafka; đọc yêu cầu kỹ thuật, tích hợp dịch vụ và quy trình phát triển phần mềm doanh nghiệp.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2022 – 2026</span>
+        <div>
+          <h3>Trường Đại học Công nghệ Sài Gòn</h3>
+          <div class="sub">Công nghệ Thông tin · GPA 8,41/10</div>
+          <p>Học bổng Học tốt – Rèn luyện tốt (2023–2025); Sinh viên 5 tốt cấp trường (2025).</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="skills-vi">
+    <div class="section-head">
+      <div class="eyebrow">Công cụ tôi dùng</div>
+      <h2>Kỹ năng</h2>
+    </div>
+    <div class="skills">
+      <div><h3>Lập trình</h3><div class="stack"><span>Python</span><span>FastAPI</span><span>TypeScript</span><span>Node.js</span><span>NestJS</span><span>Express</span><span>React</span><span>Next.js</span><span>Java / Spring Boot</span></div></div>
+      <div><h3>AI và tự động hóa</h3><div class="stack"><span>LLM tool calling</span><span>AI agent</span><span>RAG</span><span>Embeddings</span><span>Structured outputs</span><span>OpenAI / Gemini / Groq</span><span>n8n</span><span>Đánh giá prompt</span></div></div>
+      <div><h3>Dữ liệu và tích hợp</h3><div class="stack"><span>REST API</span><span>Webhook</span><span>Playwright</span><span>PDF/Excel/OCR</span><span>PostgreSQL</span><span>SQLite</span><span>MySQL</span><span>Redis</span><span>Qdrant</span><span>Prisma</span></div></div>
+      <div><h3>Triển khai và bàn giao</h3><div class="stack"><span>Git / GitHub</span><span>Docker Compose</span><span>Linux / VPS</span><span>Tác vụ định kỳ</span><span>Tài liệu API</span><span>Test case</span><span>SOP và bàn giao</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact-vi">
+    <div class="section-head">
+      <div class="eyebrow">Liên hệ</div>
+      <h2>Liên hệ</h2>
+      <p>Sẵn sàng demo bất kỳ dự án nào ở trên, kể cả các dự án riêng tư.</p>
+    </div>
+    <div class="contact-card">
+      <div>
+        <span class="label">Email</span>
+        <span class="v mono email">nguyenvoanhduy5@gmail.com</span>
+        <button type="button" class="copy" data-done="Đã chép" data-selected="Đã chọn">Chép</button>
+      </div>
+      <div>
+        <span class="label">GitHub</span>
+        <a href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">nguyenvoanhduy ↗</a>
+      </div>
+      <div>
+        <span class="label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">duyvone ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Số commit lấy từ lịch sử từng repo, tính đến 27/11/2026.</div>
+    <div>TP. Hồ Chí Minh</div>
+  </footer>
+</div>
+</div>
 
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.filters button');
-  var groups = document.querySelectorAll('section.group');
-  function apply(f) {
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
-    groups.forEach(function (g) { g.hidden = !(f === 'all' || g.dataset.group === f); });
+  var KEY = 'portfolio-lang';
+  function setLang(l) {
+    document.querySelectorAll('.lang').forEach(function (b) { b.hidden = b.dataset.lang !== l; });
+    document.documentElement.lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+  var start = 'en';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'vi' || q === 'en') { start = q; }
+    else { var s = localStorage.getItem(KEY); if (s === 'vi' || s === 'en') start = s; }
+  } catch (e) {}
+  setLang(start);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.setLang); window.scrollTo(0, 0); });
+  });
 
-  var copyBtn = document.getElementById('copy-email');
-  var email = document.getElementById('email');
-  copyBtn.addEventListener('click', function () {
-    var text = email.textContent.trim();
-    function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(email);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      copyBtn.textContent = 'Selected';
-    }
-    try {
-      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = 'Copied'; }, selectIt);
-    } catch (e) { selectIt(); }
+  document.querySelectorAll('.lang').forEach(function (block) {
+    var buttons = block.querySelectorAll('.filters button');
+    var groups = block.querySelectorAll('section.group');
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.filter;
+        buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        groups.forEach(function (g) { g.hidden = !(f === 'all' || g.dataset.group === f); });
+      });
+    });
+
+    var copyBtn = block.querySelector('.copy');
+    var email = block.querySelector('.email');
+    if (!copyBtn || !email) return;
+    copyBtn.addEventListener('click', function () {
+      function selectIt() {
+        var r = document.createRange(); r.selectNodeContents(email);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        copyBtn.textContent = copyBtn.dataset.selected;
+      }
+      try {
+        navigator.clipboard.writeText(email.textContent.trim()).then(function () { copyBtn.textContent = copyBtn.dataset.done; }, selectIt);
+      } catch (e) { selectIt(); }
+    });
   });
 })();
 </script>
