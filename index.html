@@ -69,10 +69,10 @@ h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 800; letter-spacing: -0.0
 .btn:hover { border-color: var(--muted); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn.sm { font-size: 13px; padding: 6px 12px; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.facts div { background: var(--surface); padding: 14px 16px; }
-.facts b { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.facts span { font-size: 12.5px; color: var(--muted); }
+.focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; }
+.focus div { min-width: 0; display: grid; gap: 4px; align-content: start; }
+.focus h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.005em; }
+.focus p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 
 /* Section heads */
 .section { margin-top: 56px; }
@@ -168,8 +168,7 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
   .system:nth-child(even) .shot { order: 0; }
   article.project, .timeline li { grid-template-columns: minmax(0, 1fr); }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
-  .facts div { padding: 12px; }
-  .facts b { font-size: 21px; }
+  .focus { grid-template-columns: minmax(0, 1fr); }
   .skills, .contact-card { grid-template-columns: minmax(0, 1fr); }
   header.hero { padding-block: 32px 20px; }
 }
@@ -207,10 +206,11 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
       <a class="btn" href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <div class="facts" aria-label="Summary">
-      <div><b>16</b><span>projects with evidence</span></div>
-      <div><b>5</b><span>live systems you can open</span></div>
-      <div><b>200+</b><span>commits authored by me</span></div>    </div>
+    <div class="focus" aria-label="What I work on">
+      <div><h2>AI agents and chatbots</h2><p>Zalo and Messenger bots with tool calling, retrieval and hand-off to staff.</p></div>
+      <div><h2>Business systems</h2><p>Quotation tools, document workflows and data pipelines that teams use every day.</p></div>
+      <div><h2>Deployment and handover</h2><p>Linux/VPS deployment, automated tests, runbooks and guides for staff.</p></div>
+    </div>
   </header>
 
   <!-- LIVE SYSTEMS -->
@@ -850,10 +850,11 @@ nav.top .right { display: flex; align-items: center; gap: 8px 18px; flex-wrap: w
       <a class="btn" href="https://github.com/nguyenvoanhduy" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://www.linkedin.com/in/duyvone" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <div class="facts" aria-label="Tóm tắt">
-      <div><b>16</b><span>dự án có bằng chứng</span></div>
-      <div><b>5</b><span>hệ thống mở xem được</span></div>
-      <div><b>200+</b><span>commit do tôi viết</span></div>    </div>
+    <div class="focus" aria-label="Lĩnh vực tôi làm">
+      <div><h2>AI agent và chatbot</h2><p>Bot Zalo và Messenger có gọi công cụ, truy xuất tri thức và chuyển cho nhân viên.</p></div>
+      <div><h2>Hệ thống nghiệp vụ</h2><p>Công cụ báo giá, luồng chứng từ và pipeline dữ liệu mà đội ngũ dùng hằng ngày.</p></div>
+      <div><h2>Triển khai và bàn giao</h2><p>Triển khai Linux/VPS, test tự động, tài liệu vận hành và hướng dẫn cho nhân viên.</p></div>
+    </div>
   </header>
 
   <section class="section" id="live-vi">
